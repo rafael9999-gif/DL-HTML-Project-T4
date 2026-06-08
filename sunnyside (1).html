@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunnyside — A Fresh Start</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Playfair+Display:ital,wght@0,700;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --cream:#fff8ed;
+  --cream2:#fff3e0;
+  --warm-white:#fffcf5;
+  --panel:rgba(255,252,245,0.97);
+  --orange:#e8924a;
+  --orange-light:#fde8d0;
+  --orange-dim:#c4723a;
+  --orange-glow:rgba(232,146,74,0.15);
+  --green:#5ba878;
+  --green-light:#e6f7ed;
+  --blue:#5b8ec4;
+  --blue-light:#e6f0fa;
+  --pink:#e87a8a;
+  --text:#3d2b1f;
+  --text2:#8a6a55;
+  --text3:#b89a85;
+  --border:rgba(232,146,74,0.22);
+  --border2:rgba(232,146,74,0.45);
+  --shadow:rgba(61,43,31,0.1);
+  --font-body:'Nunito',sans-serif;
+  --font-display:'Playfair Display',Georgia,serif;
+  --trans:0.3s ease;
+}
+
+html,body{width:100%;height:100%;background:var(--cream);font-family:var(--font-body);color:var(--text);overflow:hidden;user-select:none}
+
+/* ── SCREENS ── */
+.screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.55s ease}
+.screen.active{opacity:1;pointer-events:all}
+
+/* ── TITLE ── */
+#screen-title{flex-direction:column;background:linear-gradient(160deg,#fff8e8 0%,#fdefd5 40%,#fde0b8 100%)}
+.title-clouds{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.cloud{position:absolute;background:rgba(255,255,255,0.65);border-radius:50px;animation:drift linear infinite}
+.cloud::before,.cloud::after{content:'';position:absolute;background:inherit;border-radius:50%}
+.cloud:nth-child(1){width:140px;height:45px;top:12%;left:-160px;animation-duration:28s;animation-delay:-4s}
+.cloud:nth-child(1)::before{width:80px;height:60px;top:-25px;left:20px}
+.cloud:nth-child(1)::after{width:60px;height:50px;top:-20px;left:60px}
+.cloud:nth-child(2){width:100px;height:35px;top:22%;left:-120px;animation-duration:36s;animation-delay:-18s;opacity:0.5}
+.cloud:nth-child(2)::before{width:60px;height:45px;top:-20px;left:15px}
+.cloud:nth-child(3){width:180px;height:55px;top:8%;left:-200px;animation-duration:44s;animation-delay:-30s;opacity:0.4}
+.cloud:nth-child(3)::before{width:90px;height:70px;top:-30px;left:30px}
+.cloud:nth-child(3)::after{width:75px;height:60px;top:-25px;left:80px}
+@keyframes drift{from{transform:translateX(-10vw)}to{transform:translateX(110vw)}}
+
+.title-sun{position:absolute;top:-60px;right:80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#ffe066 0%,#ffb347 55%,rgba(255,179,71,0) 75%);animation:sun-pulse 5s ease-in-out infinite}
+@keyframes sun-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.title-ground{position:absolute;bottom:0;left:0;right:0;height:28%;background:linear-gradient(to top,#c8e6b4 0%,#d4ebb8 60%,rgba(196,230,180,0) 100%)}
+.title-hills{position:absolute;bottom:26%;left:0;right:0;height:80px;overflow:hidden}
+.title-hills::before{content:'';position:absolute;bottom:0;left:-10%;width:55%;height:80px;background:#acd99a;border-radius:50% 50% 0 0}
+.title-hills::after{content:'';position:absolute;bottom:0;right:-5%;width:45%;height:65px;background:#b8e0a6;border-radius:50% 50% 0 0}
+
+.title-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center}
+.title-eyebrow{font-family:var(--font-body);font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--orange-dim);margin-bottom:12px;opacity:0;animation:pop-in 0.8s 0.3s forwards}
+.title-main{font-family:var(--font-display);font-size:clamp(56px,9vw,96px);font-weight:700;font-style:italic;color:var(--orange-dim);line-height:1;opacity:0;animation:pop-in 0.8s 0.5s forwards}
+.title-main span{color:var(--orange);-webkit-text-stroke:1px var(--orange-dim)}
+.title-sub{font-family:var(--font-body);font-size:clamp(14px,2vw,18px);color:var(--text2);margin-top:6px;margin-bottom:36px;opacity:0;animation:pop-in 0.8s 0.7s forwards}
+@keyframes pop-in{from{opacity:0;transform:translateY(16px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+.title-divider{display:flex;align-items:center;gap:12px;margin-bottom:32px;opacity:0;animation:pop-in 0.8s 0.9s forwards}
+.title-divider::before,.title-divider::after{content:'';flex:1;width:60px;height:2px;background:linear-gradient(to right,transparent,var(--orange));border-radius:2px}
+.title-divider::after{background:linear-gradient(to left,transparent,var(--orange))}
+.title-divider-icon{font-size:20px}
+
+.menu-buttons{display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:pop-in 0.8s 1.05s forwards}
+.menu-btn{position:relative;width:230px;padding:13px 28px;background:rgba(255,255,255,0.75);border:2px solid var(--border);border-radius:50px;font-family:var(--font-body);font-size:14px;font-weight:700;letter-spacing:1px;color:var(--text2);cursor:pointer;transition:all var(--trans);text-align:center;overflow:hidden}
+.menu-btn::before{content:'';position:absolute;inset:0;background:var(--orange-glow);opacity:0;transition:opacity var(--trans);border-radius:50px}
+.menu-btn:hover{border-color:var(--border2);color:var(--orange-dim);transform:translateY(-2px);box-shadow:0 6px 20px var(--shadow)}
+.menu-btn:hover::before{opacity:1}
+.menu-btn.primary{background:var(--orange);border-color:var(--orange-dim);color:#fff;box-shadow:0 4px 16px rgba(232,146,74,0.4)}
+.menu-btn.primary:hover{background:var(--orange-dim);transform:translateY(-2px);box-shadow:0 8px 24px rgba(196,114,58,0.45)}
+.menu-btn.primary::before{display:none}
+.menu-btn:active{transform:scale(0.97) translateY(0)}
+
+/* ── SETTINGS ── */
+#screen-settings{background:linear-gradient(160deg,#fff8e8,#fde0b8)}
+.settings-panel{width:min(560px,92vw);background:var(--panel);border:2px solid var(--border);border-radius:24px;padding:40px;box-shadow:0 16px 48px var(--shadow)}
+.panel-title{font-family:var(--font-display);font-size:28px;font-style:italic;color:var(--orange-dim);margin-bottom:4px}
+.panel-sub{font-size:13px;color:var(--text3);margin-bottom:28px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1.5px solid rgba(232,146,74,0.1);gap:16px}
+.setting-label{font-size:13px;font-weight:700;letter-spacing:0.5px;color:var(--text2);text-transform:uppercase}
+.setting-val{font-family:var(--font-display);font-size:17px;color:var(--orange);min-width:28px;text-align:right}
+.setting-row input[type=range]{-webkit-appearance:none;appearance:none;flex:1;max-width:180px;height:4px;background:var(--orange-light);border-radius:4px;outline:none;cursor:pointer}
+.setting-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--orange);border-radius:50%;box-shadow:0 2px 8px rgba(232,146,74,0.5);cursor:pointer}
+.toggle-wrap{display:flex;align-items:center;gap:10px;cursor:pointer}
+.toggle{width:46px;height:26px;background:var(--orange-light);border:2px solid var(--border);border-radius:13px;position:relative;transition:background var(--trans)}
+.toggle.on{background:var(--orange)}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;background:#fff;border-radius:50%;transition:transform var(--trans);box-shadow:0 1px 4px var(--shadow)}
+.toggle.on::after{transform:translateX(20px)}
+.panel-actions{margin-top:28px;display:flex;justify-content:flex-end}
+.btn-back{padding:10px 24px;background:transparent;border:2px solid var(--border);border-radius:50px;font-family:var(--font-body);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text2);cursor:pointer;transition:all var(--trans)}
+.btn-back:hover{border-color:var(--orange);color:var(--orange-dim)}
+
+/* ── GALLERY ── */
+#screen-gallery{background:linear-gradient(160deg,#fff8e8,#fde0b8)}
+.gallery-panel{width:min(680px,94vw);background:var(--panel);border:2px solid var(--border);border-radius:24px;padding:40px;box-shadow:0 16px 48px var(--shadow)}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin:24px 0}
+.gallery-card{aspect-ratio:16/10;border:2px solid var(--border);border-radius:16px;background:var(--cream2);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all var(--trans);overflow:hidden;position:relative}
+.gallery-card.unlocked:hover{border-color:var(--orange);transform:translateY(-3px);box-shadow:0 8px 20px var(--shadow)}
+.gallery-card.locked{opacity:0.35;cursor:not-allowed}
+.gallery-card .g-emoji{font-size:30px;margin-bottom:4px}
+.gallery-card .g-label{font-size:10px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--text2)}
+
+/* ── SAVE ── */
+#screen-save{background:linear-gradient(160deg,#fff8e8,#fde0b8)}
+.save-panel{width:min(560px,92vw);background:var(--panel);border:2px solid var(--border);border-radius:24px;padding:40px;box-shadow:0 16px 48px var(--shadow)}
+.save-slots{display:flex;flex-direction:column;gap:10px;margin:20px 0}
+.save-slot{display:flex;align-items:center;gap:16px;padding:14px 18px;border:2px solid var(--border);border-radius:16px;background:var(--cream2);cursor:pointer;transition:all var(--trans)}
+.save-slot:hover{border-color:var(--orange);background:var(--orange-light)}
+.save-num{font-family:var(--font-display);font-size:22px;color:var(--orange);min-width:28px}
+.save-info{flex:1}
+.save-name{font-size:14px;font-weight:700;color:var(--text)}
+.save-time{font-size:12px;color:var(--text3);margin-top:2px}
+.save-act{padding:6px 16px;border:2px solid var(--border);border-radius:50px;font-family:var(--font-body);font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--text2);cursor:pointer;background:transparent;transition:all var(--trans)}
+.save-act:hover{background:var(--orange);border-color:var(--orange);color:#fff}
+
+/* ── GAME ── */
+#screen-game{flex-direction:column;background:var(--cream)}
+.game-viewport{position:relative;width:100%;height:100%;display:flex;flex-direction:column}
+
+.scene-bg{position:absolute;inset:0;transition:background 1.2s ease}
+.scene-bg-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.scene-bg-emoji{font-size:90px;opacity:0.1;user-select:none}
+
+.sprite-area{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:195px;pointer-events:none}
+.char-sprite{width:min(280px,38vw);height:min(380px,55vh);display:flex;align-items:flex-end;justify-content:center;transition:opacity 0.5s ease,transform 0.5s ease}
+.char-sprite-fig{width:100%;height:100%;display:flex;align-items:flex-end;justify-content:center;font-size:120px;line-height:1;filter:drop-shadow(0 6px 18px rgba(61,43,31,0.15))}
+
+/* Dialogue */
+.dialogue-box{position:absolute;bottom:0;left:0;right:0;min-height:185px;background:var(--panel);border-top:2.5px solid var(--border);padding:22px 32px 18px;display:flex;flex-direction:column;gap:8px;cursor:pointer;box-shadow:0 -8px 32px rgba(61,43,31,0.06)}
+.dialogue-box::before{content:'';position:absolute;top:-2px;left:0;right:0;height:3px;background:linear-gradient(to right,var(--orange-light),var(--orange),var(--orange-light))}
+.speaker-name{font-family:var(--font-display);font-size:19px;font-style:italic;font-weight:700;color:var(--orange-dim);min-height:26px}
+.dialogue-text{font-family:var(--font-body);font-size:16px;line-height:1.75;color:var(--text);flex:1}
+.dialogue-next{position:absolute;bottom:14px;right:26px;font-size:18px;color:var(--orange);opacity:0.7;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+
+/* Choices */
+.choices-overlay{position:absolute;inset:0;background:rgba(255,248,237,0.88);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;opacity:0;pointer-events:none;transition:opacity 0.4s;backdrop-filter:blur(4px)}
+.choices-overlay.visible{opacity:1;pointer-events:all}
+.choice-prompt{font-family:var(--font-display);font-style:italic;color:var(--text2);font-size:16px;margin-bottom:8px}
+.choice-btn{width:min(520px,88vw);padding:16px 24px;background:rgba(255,255,255,0.9);border:2px solid var(--border);border-radius:16px;font-family:var(--font-body);font-size:15px;font-weight:600;color:var(--text);cursor:pointer;transition:all var(--trans);text-align:left;line-height:1.5}
+.choice-btn:hover{border-color:var(--orange);color:var(--orange-dim);background:var(--orange-light);transform:translateX(6px);box-shadow:0 4px 16px var(--shadow)}
+.choice-btn:active{transform:scale(0.98) translateX(4px)}
+
+/* HUD */
+.hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:linear-gradient(to bottom,rgba(255,248,237,0.85),transparent);z-index:10;pointer-events:none}
+.hud-chapter{font-family:var(--font-display);font-size:13px;font-style:italic;color:var(--text2)}
+.hud-actions{display:flex;gap:6px;pointer-events:all}
+.hud-btn{padding:5px 14px;background:rgba(255,255,255,0.8);border:1.5px solid var(--border);border-radius:50px;font-family:var(--font-body);font-size:11px;font-weight:700;letter-spacing:0.5px;text-transform:uppercase;color:var(--text2);cursor:pointer;transition:all var(--trans)}
+.hud-btn:hover{border-color:var(--orange);color:var(--orange-dim);background:var(--orange-light)}
+
+/* Log */
+.log-overlay{position:absolute;inset:0;background:rgba(255,252,245,0.97);display:flex;flex-direction:column;padding:36px 32px 24px;opacity:0;pointer-events:none;transition:opacity 0.4s;overflow-y:auto;z-index:20;backdrop-filter:blur(6px)}
+.log-overlay.visible{opacity:1;pointer-events:all}
+.log-title{font-family:var(--font-display);font-size:22px;font-style:italic;color:var(--orange-dim);margin-bottom:20px;flex-shrink:0}
+.log-entry{margin-bottom:18px}
+.log-name{font-family:var(--font-display);font-style:italic;font-size:14px;color:var(--orange-dim);margin-bottom:3px}
+.log-text{font-size:14px;color:var(--text2);line-height:1.7}
+.log-close{margin-top:20px;align-self:center;padding:10px 32px;background:transparent;border:2px solid var(--border);border-radius:50px;font-family:var(--font-body);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text2);cursor:pointer;transition:all var(--trans)}
+.log-close:hover{color:var(--orange-dim);border-color:var(--orange)}
+
+/* Pause */
+.pause-overlay{position:absolute;inset:0;background:rgba(255,248,237,0.94);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;opacity:0;pointer-events:none;transition:opacity 0.4s;z-index:30;backdrop-filter:blur(8px)}
+.pause-overlay.visible{opacity:1;pointer-events:all}
+.pause-title{font-family:var(--font-display);font-size:34px;font-style:italic;color:var(--orange-dim);margin-bottom:16px}
+
+/* Auto indicator */
+.auto-badge{position:absolute;bottom:200px;right:16px;background:var(--orange);color:#fff;padding:4px 14px;border-radius:50px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;opacity:0;transition:opacity var(--trans)}
+.auto-badge.visible{opacity:1}
+
+/* ── ENDING SCREEN ── */
+#screen-ending{background:linear-gradient(160deg,#fff8e8,#fde0b8);flex-direction:column}
+.ending-card{width:min(600px,92vw);background:var(--panel);border:2px solid var(--border);border-radius:28px;padding:44px 40px;box-shadow:0 20px 60px var(--shadow);text-align:center;overflow-y:auto;max-height:92vh}
+.ending-emoji{font-size:64px;margin-bottom:16px;display:block}
+.ending-title{font-family:var(--font-display);font-size:clamp(26px,5vw,36px);font-style:italic;font-weight:700;margin-bottom:8px}
+.ending-subtitle{font-size:14px;color:var(--text2);margin-bottom:28px;line-height:1.6}
+.stats-reveal{background:var(--cream2);border-radius:16px;padding:24px;margin:0 0 28px;text-align:left}
+.stats-title{font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--text3);margin-bottom:16px}
+.stat-row{margin-bottom:14px}
+.stat-label-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.stat-label{font-size:13px;font-weight:700;color:var(--text)}
+.stat-score{font-family:var(--font-display);font-size:14px;color:var(--orange-dim)}
+.stat-bar-bg{height:8px;background:var(--orange-light);border-radius:8px;overflow:hidden}
+.stat-bar-fill{height:100%;border-radius:8px;width:0%;transition:width 1.2s cubic-bezier(.22,1,.36,1)}
+.ending-flavor{font-size:15px;line-height:1.75;color:var(--text2);margin-bottom:28px;border-left:3px solid var(--orange-light);padding-left:16px;text-align:left}
+.ending-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* Fade */
+.fade-overlay{position:fixed;inset:0;background:#fff8ed;opacity:0;pointer-events:none;z-index:100;transition:opacity 0.5s ease}
+.fade-overlay.on{opacity:1;pointer-events:all}
+
+/* Notification */
+.notif{position:fixed;bottom:208px;left:50%;transform:translateX(-50%) translateY(8px);background:var(--orange);color:#fff;padding:8px 24px;border-radius:50px;font-size:13px;font-weight:700;opacity:0;transition:all 0.35s;z-index:50;pointer-events:none;white-space:nowrap;box-shadow:0 4px 16px rgba(232,146,74,0.4)}
+.notif.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* Typewriter cursor */
+.tw-cursor{display:inline-block;width:2px;height:15px;background:var(--orange);vertical-align:middle;margin-left:2px;animation:blink 0.8s step-end infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+</style>
+</head>
+<body>
+
+<div class="fade-overlay" id="fade"></div>
+<div class="notif" id="notif"></div>
+
+<!-- ════════════════════════════
+     TITLE SCREEN
+════════════════════════════ -->
+<div class="screen active" id="screen-title">
+  <div class="title-clouds">
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+  </div>
+  <div class="title-sun"></div>
+  <div class="title-ground"></div>
+  <div class="title-hills"></div>
+
+  <div class="title-content">
+    <div class="title-eyebrow">A Story About Everyday Choices</div>
+    <div class="title-main"><span>Sunnyside</span></div>
+    <div class="title-sub">A fresh start, one small choice at a time</div>
+    <div class="title-divider"><span class="title-divider-icon">🌻</span></div>
+    <div class="menu-buttons">
+      <button class="menu-btn primary" onclick="startGame()">▶  New Story</button>
+      <button class="menu-btn" onclick="showScreen('screen-save','load')">Continue</button>
+      <button class="menu-btn" onclick="showScreen('screen-gallery')">Memories</button>
+      <button class="menu-btn" onclick="showScreen('screen-settings')">Settings</button>
+      <button class="menu-btn" onclick="showAbout()">About</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     SETTINGS
+════════════════════════════ -->
+<div class="screen" id="screen-settings">
+  <div class="settings-panel">
+    <div class="panel-title">Settings</div>
+    <div class="panel-sub">Adjust your experience</div>
+    <div class="setting-row">
+      <span class="setting-label">Text Speed</span>
+      <input type="range" min="1" max="10" value="5" oninput="document.getElementById('vs').textContent=this.value;SETTINGS.textSpeed=+this.value">
+      <span class="setting-val" id="vs">5</span>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">Music Volume</span>
+      <input type="range" min="0" max="10" value="7" oninput="document.getElementById('vm').textContent=this.value;SETTINGS.music=+this.value">
+      <span class="setting-val" id="vm">7</span>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">Auto-Advance</span>
+      <div class="toggle-wrap" onclick="toggleSetting('auto')">
+        <div class="toggle" id="t-auto"></div>
+        <span style="font-size:13px;color:var(--text3)" id="lbl-auto">Off</span>
+      </div>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">Skip Seen Text</span>
+      <div class="toggle-wrap" onclick="toggleSetting('skip')">
+        <div class="toggle on" id="t-skip"></div>
+        <span style="font-size:13px;color:var(--text3)" id="lbl-skip">On</span>
+      </div>
+    </div>
+    <div class="panel-actions"><button class="btn-back" onclick="goBack()">← Back</button></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     GALLERY
+════════════════════════════ -->
+<div class="screen" id="screen-gallery">
+  <div class="gallery-panel">
+    <div class="panel-title">Memories</div>
+    <div class="panel-sub">Places you've visited in Sunnyside</div>
+    <div class="gallery-grid" id="gallery-grid"></div>
+    <div style="text-align:right"><button class="btn-back" onclick="goBack()">← Back</button></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     SAVE / LOAD
+════════════════════════════ -->
+<div class="screen" id="screen-save">
+  <div class="save-panel">
+    <div class="panel-title" id="save-screen-title">Save Story</div>
+    <div class="panel-sub">Select a slot</div>
+    <div class="save-slots" id="save-slots-list"></div>
+    <div style="text-align:right"><button class="btn-back" onclick="goBack()">← Back</button></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     GAME SCREEN
+════════════════════════════ -->
+<div class="screen" id="screen-game">
+  <div class="game-viewport">
+    <div class="scene-bg" id="scene-bg">
+      <div class="scene-bg-inner"><div class="scene-bg-emoji" id="scene-emoji"></div></div>
+    </div>
+    <div class="hud">
+      <div class="hud-chapter" id="hud-chapter">Chapter 1</div>
+      <div class="hud-actions">
+        <button class="hud-btn" onclick="toggleLog()">Log</button>
+        <button class="hud-btn" onclick="toggleAuto()">Auto</button>
+        <button class="hud-btn" onclick="showSaveFromGame()">Save</button>
+        <button class="hud-btn" onclick="togglePause()">Menu</button>
+      </div>
+    </div>
+    <div class="sprite-area" id="sprite-area">
+      <div class="char-sprite" id="sp-left" style="opacity:0;transform:translateX(-24px)"><div class="char-sprite-fig" id="sp-left-fig"></div></div>
+      <div class="char-sprite" id="sp-center" style="opacity:0"><div class="char-sprite-fig" id="sp-center-fig"></div></div>
+      <div class="char-sprite" id="sp-right" style="opacity:0;transform:translateX(24px)"><div class="char-sprite-fig" id="sp-right-fig"></div></div>
+    </div>
+    <div class="auto-badge" id="auto-badge">Auto ▶</div>
+    <div class="dialogue-box" id="dialogue-box" onclick="handleClick()">
+      <div class="speaker-name" id="speaker-name"></div>
+      <div class="dialogue-text" id="dialogue-text"></div>
+      <div class="dialogue-next">▼</div>
+    </div>
+    <div class="choices-overlay" id="choices-overlay">
+      <div class="choice-prompt">— What do you do? —</div>
+      <div id="choices-container"></div>
+    </div>
+    <div class="log-overlay" id="log-overlay">
+      <div class="log-title">📖 Conversation Log</div>
+      <div id="log-entries"></div>
+      <button class="log-close" onclick="toggleLog()">Close</button>
+    </div>
+    <div class="pause-overlay" id="pause-overlay">
+      <div class="pause-title">☀️ Paused</div>
+      <button class="menu-btn primary" onclick="togglePause()">Resume</button>
+      <button class="menu-btn" onclick="showSaveFromGame()">Save Story</button>
+      <button class="menu-btn" onclick="showScreen('screen-settings')">Settings</button>
+      <button class="menu-btn" onclick="returnToTitle()">Return to Title</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════
+     ENDING SCREEN
+════════════════════════════ -->
+<div class="screen" id="screen-ending">
+  <div class="ending-card" id="ending-card">
+    <span class="ending-emoji" id="ending-emoji">🌻</span>
+    <div class="ending-title" id="ending-title">Your Week in Sunnyside</div>
+    <div class="ending-subtitle" id="ending-subtitle"></div>
+    <div class="stats-reveal">
+      <div class="stats-title">✨ Your lifestyle at a glance</div>
+      <div class="stat-row">
+        <div class="stat-label-row">
+          <span class="stat-label">💚 Vitality</span>
+          <span class="stat-score" id="score-vitality">0</span>
+        </div>
+        <div class="stat-bar-bg"><div class="stat-bar-fill" id="bar-vitality" style="background:#5ba878"></div></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-label-row">
+          <span class="stat-label">🧡 Connection</span>
+          <span class="stat-score" id="score-connection">0</span>
+        </div>
+        <div class="stat-bar-bg"><div class="stat-bar-fill" id="bar-connection" style="background:#e8924a"></div></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-label-row">
+          <span class="stat-label">💙 Balance</span>
+          <span class="stat-score" id="score-balance">0</span>
+        </div>
+        <div class="stat-bar-bg"><div class="stat-bar-fill" id="bar-balance" style="background:#5b8ec4"></div></div>
+      </div>
+    </div>
+    <div class="ending-flavor" id="ending-flavor"></div>
+    <div class="ending-actions">
+      <button class="menu-btn primary" onclick="startGame()">▶ Play Again</button>
+      <button class="menu-btn" onclick="returnToTitle()">Title Screen</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════
+   ★  GAME DATA  ★
+   Edit CHARACTERS, SCENES, and SCRIPT to expand the story!
+════════════════════════════════════════════════════════════ */
+
+const CHARACTERS = {
+  narrator: { name: '',       color: '#8a6a55' },
+  you:      { name: 'You',    color: '#c4723a' },
+  sam:      { name: 'Sam',    color: '#5ba878', sprite: '🏃‍♀️' },
+  lily:     { name: 'Lily',   color: '#e87a8a', sprite: '☕' },
+  marco:    { name: 'Marco',  color: '#5b8ec4', sprite: '😄' },
+  mom:      { name: 'Mum',    color: '#e8924a', sprite: '📱' },
+};
+
+const SCENES = {
+  apartment:   { bg:'#fef3e0', bgTo:'#fde8c8', emoji:'🏠', label:'Your Apartment' },
+  street:      { bg:'#edf7e4', bgTo:'#d6f0c8', emoji:'🌳', label:'Maple Street'   },
+  cafe:        { bg:'#fdf0e0', bgTo:'#f8e2c0', emoji:'☕', label:'Lily\'s Café'   },
+  office:      { bg:'#edf2fa', bgTo:'#dce8f5', emoji:'💼', label:'The Office'     },
+  park:        { bg:'#e4f7ec', bgTo:'#c8edda', emoji:'🌿', label:'Riverside Park' },
+  supermarket: { bg:'#fef6ec', bgTo:'#fdebd0', emoji:'🛒', label:'The Supermarket'},
+  kitchen:     { bg:'#fff4e8', bgTo:'#ffe8cc', emoji:'🍳', label:'Your Kitchen'   },
+  couch:       { bg:'#f5f0ff', bgTo:'#ede5ff', emoji:'🛋️', label:'Your Living Room'},
+};
+
+/* ─── SCRIPT ───────────────────────────────────────────────────
+   Node types:
+   • Dialogue:  { id, scene, chapter, character, text, sprites, delta, next }
+   • Choice:    { id, choices: [ { text, next, delta } ] }
+   • End:       { id, type:'end' }
+   delta = { vitality:±N, connection:±N, balance:±N }
+   All numbers are hidden from the player during gameplay.
+──────────────────────────────────────────────────────────────── */
+const SCRIPT = [
+
+  /* ═══ CHAPTER 1: MOVING DAY ═══ */
+  { id:'c1_1', scene:'apartment', chapter:'Chapter 1 — Moving Day',
+    character:'narrator', sprites:{},
+    text:'Boxes everywhere. Tape on the floor. A half-eaten granola bar on what used to be a coffee table. Welcome to your new home in Sunnyside.',
+    next:'c1_2' },
+
+  { id:'c1_2', scene:'apartment', chapter:'Chapter 1 — Moving Day',
+    character:'narrator', sprites:{},
+    text:'You\'ve just moved from the city. New town, new job, and a neighbour who\'s been knocking every twenty minutes with increasingly enthusiastic offers to help.',
+    next:'c1_3' },
+
+  { id:'c1_3', scene:'apartment', chapter:'Chapter 1 — Moving Day',
+    character:'sam', sprites:{ center:'sam' },
+    text:'Okay so I know I\'ve knocked a lot, but I made lemon squares! And I have a trolley! Please let me help, moving alone is genuinely sad and I cannot stand it.',
+    next:'c1_choice_1' },
+
+  { id:'c1_choice_1',
+    choices:[
+      { text:'"Oh my gosh, yes please — I\'ve been struggling with this wardrobe for an hour."',
+        next:'c1_sam_help', delta:{ connection:12, vitality:-3 } },
+      { text:'"That\'s so sweet! I\'m almost done though — rain check on the lemon squares?"',
+        next:'c1_alone', delta:{ balance:8, vitality:4 } },
+    ]
+  },
+
+  /* Path A — Sam helps */
+  { id:'c1_sam_help', scene:'apartment', chapter:'Chapter 1 — Moving Day',
+    character:'sam', sprites:{ center:'sam' },
+    text:'Brilliant! I\'m Sam, by the way. I\'ve lived on this street for three years and I know literally everyone. You\'re going to love it here.',
+    next:'c1_sam_2' },
+
+  { id:'c1_sam_2', scene:'apartment', chapter:'Chapter 1 — Moving Day',
+    character:'narrator', sprites:{ center:'sam' },
+    text:'Two hours later, the boxes were mostly sorted and you\'d learned more about Sunnyside\'s local drama than you probably needed to. But somehow it all felt... warm.',
+    next:'c1_evening' },
+
+  /* Path B — Solo unpacking */
+  { id:'c1_alone', scene:'apartment', chapter:'Chapter 1 — Moving Day',
+    character:'narrator', sprites:{},
+    text:'You put on a podcast and got into a satisfying groove — every box a small victory. By evening, the place actually felt like yours.',
+    next:'c1_evening' },
+
+  /* Converge */
+  { id:'c1_evening', scene:'apartment', chapter:'Chapter 1 — Moving Day',
+    character:'narrator', sprites:{},
+    text:'Evening. The flat was quiet. Your phone showed three missed calls from Mum, a welcome email from HR, and a text from Sam that just said "lemon squares are in the hallway 🍋".',
+    next:'c1_evening_choice' },
+
+  { id:'c1_evening_choice',
+    choices:[
+      { text:'Call Mum back and catch up properly.',
+        next:'c1_call_mum', delta:{ connection:8 } },
+      { text:'Order takeaway and watch something mindless — you\'ve earned it.',
+        next:'c1_takeaway', delta:{ balance:5, vitality:-5 } },
+      { text:'Early night. Set an alarm, drink a big glass of water, and actually sleep.',
+        next:'c1_early_sleep', delta:{ vitality:12 } },
+    ]
+  },
+
+  { id:'c1_call_mum', scene:'couch', chapter:'Chapter 1 — Moving Day',
+    character:'mom', sprites:{ center:'mom' },
+    text:'"You sound tired, love. Are you eating properly? I sent a care package — it should arrive Thursday. Oh, did you find the biscuits I packed in the blue box?"',
+    next:'c1_call_mum_2' },
+  { id:'c1_call_mum_2', scene:'couch', chapter:'Chapter 1 — Moving Day',
+    character:'narrator', sprites:{},
+    text:'An hour later, you hung up smiling. It was good to hear her voice. You slept reasonably well.',
+    next:'c2_morning' },
+
+  { id:'c1_takeaway', scene:'couch', chapter:'Chapter 1 — Moving Day',
+    character:'narrator', sprites:{},
+    text:'Dumplings and a detective show. Honestly, ideal. You fell asleep on the sofa and woke up with a crick in your neck at 2am.',
+    next:'c2_morning' },
+
+  { id:'c1_early_sleep', scene:'apartment', chapter:'Chapter 1 — Moving Day',
+    character:'narrator', sprites:{},
+    text:'You woke up before your alarm, surprisingly refreshed. The sun was just rising over the rooftops across the street. A good sign.',
+    next:'c2_morning' },
+
+  /* ═══ CHAPTER 2: FIRST MORNING ═══ */
+  { id:'c2_morning', scene:'kitchen', chapter:'Chapter 2 — Your First Morning',
+    character:'narrator', sprites:{},
+    text:'Monday. First day at the new job. Your kitchen is a mess of half-unpacked boxes, but the coffee maker is exactly where it should be.',
+    next:'c2_breakfast_choice' },
+
+  { id:'c2_breakfast_choice',
+    choices:[
+      { text:'Make a proper breakfast — eggs, toast, the works.',
+        next:'c2_proper_breakfast', delta:{ vitality:12 } },
+      { text:'Grab just a coffee and one of Sam\'s lemon squares.',
+        next:'c2_coffee_only', delta:{ vitality:2, connection:3 } },
+      { text:'Skip breakfast — no time, just sprint for the door.',
+        next:'c2_skip_breakfast', delta:{ vitality:-10, balance:-4 } },
+    ]
+  },
+
+  { id:'c2_proper_breakfast', scene:'kitchen', chapter:'Chapter 2 — Your First Morning',
+    character:'narrator', sprites:{},
+    text:'You gave yourself twenty minutes and cooked a real meal. There\'s something grounding about it — a small ritual that says "this day matters."',
+    next:'c2_commute' },
+
+  { id:'c2_coffee_only', scene:'kitchen', chapter:'Chapter 2 — Your First Morning',
+    character:'narrator', sprites:{},
+    text:'The lemon square was genuinely excellent. You made a mental note to ask Sam for the recipe. Small win for the morning.',
+    next:'c2_commute' },
+
+  { id:'c2_skip_breakfast', scene:'street', chapter:'Chapter 2 — Your First Morning',
+    character:'narrator', sprites:{},
+    text:'You were halfway down Maple Street before realising you\'d forgotten your lunch bag. You doubled back, arrived slightly flustered, and your stomach growled through the first meeting.',
+    next:'c2_commute' },
+
+  { id:'c2_commute', scene:'street', chapter:'Chapter 2 — Your First Morning',
+    character:'narrator', sprites:{},
+    text:'The walk to the office takes twelve minutes through the park. You\'d chosen Sunnyside partly for this — a commute that feels like a reward, not a punishment.',
+    next:'c2_office_arrive' },
+
+  { id:'c2_office_arrive', scene:'office', chapter:'Chapter 2 — Your First Morning',
+    character:'marco', sprites:{ center:'marco' },
+    text:'"Hey! You must be the new one. I\'m Marco — I sit next to you. Fair warning: I talk too much, I make very good coffee, and I will absolutely remember your birthday. Welcome!"',
+    next:'c2_marco_2' },
+
+  { id:'c2_marco_2', scene:'office', chapter:'Chapter 2 — Your First Morning',
+    character:'narrator', sprites:{ center:'marco' },
+    text:'Marco was exactly as advertised. By lunch you\'d already been introduced to everyone, told two excellent work anecdotes, and had a coffee mug with your name spelled correctly on a Post-it.',
+    next:'c2_lunch_choice' },
+
+  { id:'c2_lunch_choice',
+    choices:[
+      { text:'Go out with Marco — he knows a great spot apparently.',
+        next:'c2_lunch_out', delta:{ connection:10, vitality:5 } },
+      { text:'Eat at your desk — there\'s a lot to catch up on.',
+        next:'c2_desk_lunch', delta:{ balance:10, vitality:-6 } },
+      { text:'Take a solo walk to the café you spotted on the way in.',
+        next:'c2_cafe_solo', delta:{ vitality:6, connection:3 } },
+    ]
+  },
+
+  { id:'c2_lunch_out', scene:'cafe', chapter:'Chapter 2 — Your First Morning',
+    character:'marco', sprites:{ center:'marco' },
+    text:'"This place is owned by Lily — she\'s incredible. Has a degree in architecture but decided she\'d rather make great sandwiches. Honestly, correct life choice."',
+    next:'c2_meet_lily' },
+
+  { id:'c2_desk_lunch', scene:'office', chapter:'Chapter 2 — Your First Morning',
+    character:'narrator', sprites:{},
+    text:'You worked through lunch. Productive — genuinely. But by three o\'clock you had a headache and had eaten a slightly sad cereal bar from the vending machine.',
+    next:'c2_afternoon' },
+
+  { id:'c2_cafe_solo', scene:'cafe', chapter:'Chapter 2 — Your First Morning',
+    character:'narrator', sprites:{},
+    text:'The café had handwritten menus, mismatched chairs, and smelled like cardamom. You ordered a soup and felt your shoulders drop approximately two inches.',
+    next:'c2_meet_lily' },
+
+  { id:'c2_meet_lily', scene:'cafe', chapter:'Chapter 2 — Your First Morning',
+    character:'lily', sprites:{ center:'lily' },
+    text:'"New in town? I can always tell — you looked at the menu for too long. That\'s fine, take your time. I\'m Lily. The soup is the best thing on it, just so you know."',
+    next:'c2_afternoon' },
+
+  { id:'c2_afternoon', scene:'office', chapter:'Chapter 2 — Your First Morning',
+    character:'narrator', sprites:{},
+    text:'The afternoon flew by. New systems, new faces, a lot of nodding. By five o\'clock your brain felt pleasantly full — like the first day of school, but for grown-ups.',
+    next:'c2_evening_choice' },
+
+  { id:'c2_evening_choice',
+    choices:[
+      { text:'Cook a proper dinner tonight — something with actual vegetables.',
+        next:'c2_cook', delta:{ vitality:14 } },
+      { text:'Order in. Just this once. Okay maybe twice this week.',
+        next:'c2_order_in', delta:{ vitality:-4, balance:4 } },
+      { text:'Check your work emails and sort your to-do list for tomorrow.',
+        next:'c2_work_evening', delta:{ balance:8, vitality:-8, connection:-4 } },
+    ]
+  },
+
+  { id:'c2_cook', scene:'kitchen', chapter:'Chapter 2 — Your First Morning',
+    character:'narrator', sprites:{},
+    text:'Pasta with roasted vegetables and way too much parmesan. You ate at the table you\'d only just found under a stack of boxes. A small ceremony.',
+    next:'c3_weekend_morning' },
+
+  { id:'c2_order_in', scene:'couch', chapter:'Chapter 2 — Your First Morning',
+    character:'narrator', sprites:{},
+    text:'Thai food, delivered in twenty-two minutes. You ate on the sofa, watched a nature documentary, and felt quietly excellent about life.',
+    next:'c3_weekend_morning' },
+
+  { id:'c2_work_evening', scene:'apartment', chapter:'Chapter 2 — Your First Morning',
+    character:'narrator', sprites:{},
+    text:'Three hours of emails later, your eyes ached. You\'d made a great impression — on your inbox. You fell asleep to the sound of your laptop fan.',
+    next:'c3_weekend_morning' },
+
+  /* ═══ CHAPTER 3: THE WEEKEND ═══ */
+  { id:'c3_weekend_morning', scene:'apartment', chapter:'Chapter 3 — The Weekend',
+    character:'narrator', sprites:{},
+    text:'Saturday. No alarm. The world outside smells of cut grass and someone\'s baking something. You lie there wondering how to spend this first free morning in Sunnyside.',
+    next:'c3_morning_choice' },
+
+  { id:'c3_morning_choice',
+    choices:[
+      { text:'Lie in properly — this is a rare treat and you are taking it.',
+        next:'c3_lie_in', delta:{ vitality:6, balance:6 } },
+      { text:'Lace up your trainers and go for a run while the morning is fresh.',
+        next:'c3_morning_run', delta:{ vitality:14, balance:3 } },
+      { text:'Head to the farmers\' market — you saw a sign for it near the park.',
+        next:'c3_market', delta:{ vitality:8, connection:8 } },
+    ]
+  },
+
+  { id:'c3_lie_in', scene:'couch', chapter:'Chapter 3 — The Weekend',
+    character:'narrator', sprites:{},
+    text:'You stayed in bed until half nine, reading on your phone with the curtains half open, the sun moving across the duvet. It was deeply, unapologetically lovely.',
+    next:'c3_afternoon' },
+
+  { id:'c3_morning_run', scene:'park', chapter:'Chapter 3 — The Weekend',
+    character:'narrator', sprites:{},
+    text:'The park at 8am was almost criminally beautiful — dog walkers, a few joggers, ducks absolutely losing their minds over some bread. You ran for thirty minutes and felt like a different person.',
+    next:'c3_park_sam' },
+
+  { id:'c3_park_sam', scene:'park', chapter:'Chapter 3 — The Weekend',
+    character:'sam', sprites:{ center:'sam' },
+    text:'"I KNEW you were a runner! I had a feeling. Every Saturday I do laps — do you want to do next week together? I know all the best routes and I have opinions about them."',
+    next:'c3_park_sam_choice' },
+
+  { id:'c3_park_sam_choice',
+    choices:[
+      { text:'"Absolutely, that sounds brilliant."',
+        next:'c3_sam_yes', delta:{ connection:10 } },
+      { text:'"Maybe! I\'ll see how I feel — I\'m not always a morning person."',
+        next:'c3_sam_maybe', delta:{ connection:3 } },
+    ]
+  },
+  { id:'c3_sam_yes', scene:'park', chapter:'Chapter 3 — The Weekend',
+    character:'sam', sprites:{ center:'sam' },
+    text:'"Perfect! I\'ll text you. Also there\'s a community garden over by the old bandstand — they do volunteer mornings, it\'s really lovely." She jogged off, waving both arms.',
+    next:'c3_afternoon' },
+  { id:'c3_sam_maybe', scene:'park', chapter:'Chapter 3 — The Weekend',
+    character:'narrator', sprites:{},
+    text:'She smiled and didn\'t push it. A comfortable maybe. You ran back feeling genuinely good.',
+    next:'c3_afternoon' },
+
+  { id:'c3_market', scene:'street', chapter:'Chapter 3 — The Weekend',
+    character:'narrator', sprites:{},
+    text:'The market was small and completely wonderful — honey, sourdough, a man playing acoustic guitar, and a stall selling plants with handwritten care instructions. You bought basil and immediately felt like a person who has their life together.',
+    delta:{ vitality:4 },
+    next:'c3_afternoon' },
+
+  { id:'c3_afternoon', scene:'park', chapter:'Chapter 3 — The Weekend',
+    character:'sam', sprites:{ center:'sam' },
+    text:'"Hey! I\'ve been looking for you — the community garden is doing a setup day this afternoon. It\'s mostly just weeding and chatting but it\'s genuinely the nicest afternoon you can have. Come?"',
+    next:'c3_garden_choice' },
+
+  { id:'c3_garden_choice',
+    choices:[
+      { text:'"I\'d love to — give me twenty minutes to grab my stuff."',
+        next:'c3_garden_yes', delta:{ connection:14, vitality:8 } },
+      { text:'"Ugh, I want to, but I have a pile of life admin I\'ve been avoiding."',
+        next:'c3_garden_no', delta:{ balance:10, vitality:-3 } },
+    ]
+  },
+
+  { id:'c3_garden_yes', scene:'park', chapter:'Chapter 3 — The Weekend',
+    character:'narrator', sprites:{ center:'sam' },
+    text:'Four people became twelve by the end of the afternoon. You didn\'t catch everyone\'s names, but you left with soil on your jeans, a jar of homemade jam, and the quiet warmth of having been genuinely useful.',
+    next:'c3_evening' },
+
+  { id:'c3_garden_no', scene:'apartment', chapter:'Chapter 3 — The Weekend',
+    character:'narrator', sprites:{},
+    text:'You spent three hours on admin, bills, and one very important email you\'d been putting off. A productive afternoon. A slightly hollow evening.',
+    next:'c3_evening' },
+
+  { id:'c3_evening', scene:'couch', chapter:'Chapter 3 — The Weekend',
+    character:'sam', sprites:{},
+    text:'A text from Sam: "A few of us are doing dinner at mine — nothing fancy, just pasta and too much wine. Please come. 7pm. I will not accept maybe 🌻"',
+    next:'c3_dinner_choice' },
+
+  { id:'c3_dinner_choice',
+    choices:[
+      { text:'Go. Obviously go.',
+        next:'c3_dinner_yes', delta:{ connection:12 } },
+      { text:'Politely decline — you\'re genuinely exhausted.',
+        next:'c3_dinner_no', delta:{ vitality:8, balance:5 } },
+    ]
+  },
+
+  { id:'c3_dinner_yes', scene:'street', chapter:'Chapter 3 — The Weekend',
+    character:'narrator', sprites:{ center:'sam' },
+    text:'Six people around a small table, one very large pot of pasta, and a playlist no one could agree on. You stayed until midnight and walked home in the soft dark, feeling like Sunnyside might actually be home.',
+    next:'c3_dinner_how' },
+
+  { id:'c3_dinner_how',
+    choices:[
+      { text:'You had a couple of glasses of wine and called it there.',
+        next:'c3_dinner_moderate', delta:{ vitality:3, connection:6 } },
+      { text:'You matched everyone drink for drink — it was a celebration, after all.',
+        next:'c3_dinner_excess', delta:{ vitality:-14, connection:8 } },
+    ]
+  },
+  { id:'c3_dinner_moderate', scene:'apartment', chapter:'Chapter 3 — The Weekend',
+    character:'narrator', sprites:{},
+    text:'You slept brilliantly. Woke up clear-headed, with three new contacts in your phone and a lingering feeling of having made the right call.',
+    next:'c4_monday' },
+  { id:'c3_dinner_excess', scene:'apartment', chapter:'Chapter 3 — The Weekend',
+    character:'narrator', sprites:{},
+    text:'Sunday morning arrived like a loud opinion. You spent it horizontal, mainlining water and staring at the ceiling. Worth it, you told yourself. Mostly you believed it.',
+    next:'c4_monday' },
+
+  { id:'c3_dinner_no', scene:'couch', chapter:'Chapter 3 — The Weekend',
+    character:'narrator', sprites:{},
+    text:'A quiet Saturday night, just you, some tea, and a book you\'d been meaning to start for months. A little lonely, maybe. But your own kind of peaceful.',
+    next:'c4_monday' },
+
+  /* ═══ CHAPTER 4: THE WORK WEEK ═══ */
+  { id:'c4_monday', scene:'office', chapter:'Chapter 4 — Back to It',
+    character:'marco', sprites:{ center:'marco' },
+    text:'"Okay so I have good news and slightly stressful news. Good news: your presentation went well last week. Slightly stressful news: they want a full pitch by Thursday. But we can do it!"',
+    next:'c4_project_choice' },
+
+  { id:'c4_project_choice',
+    choices:[
+      { text:'Ask Marco to collaborate — two heads are better than one.',
+        next:'c4_collab', delta:{ connection:10, balance:6 } },
+      { text:'Take it on solo — you do your best work independently.',
+        next:'c4_solo', delta:{ balance:12, vitality:-6, connection:-4 } },
+    ]
+  },
+
+  { id:'c4_collab', scene:'office', chapter:'Chapter 4 — Back to It',
+    character:'marco', sprites:{ center:'marco' },
+    text:'"YES. Okay. I have so many ideas. Can we get coffee and just sprint on this? I know Lily will let us sit in the corner for three hours if we buy enough lattes."',
+    next:'c4_collab_2' },
+  { id:'c4_collab_2', scene:'cafe', chapter:'Chapter 4 — Back to It',
+    character:'narrator', sprites:{ center:'marco' },
+    text:'You worked in Lily\'s café for two hours. The pitch came together faster than expected, and Marco\'s instincts for what would land were genuinely good. You left feeling a little less alone in it.',
+    next:'c4_supermarket' },
+
+  { id:'c4_solo', scene:'office', chapter:'Chapter 4 — Back to It',
+    character:'narrator', sprites:{},
+    text:'You stayed late two nights. The pitch was good — sharp, focused. You\'d had to cancel an invitation from Marco on Tuesday, but the work was solid.',
+    next:'c4_supermarket' },
+
+  { id:'c4_supermarket', scene:'supermarket', chapter:'Chapter 4 — Back to It',
+    character:'lily', sprites:{ center:'lily' },
+    text:'"Oh! I didn\'t know you shopped here. I\'m here every Wednesday. The trick is to go at 6pm, all the reduced stuff gets marked down." She holds up a perfectly good courgette triumphantly.',
+    next:'c4_lily_ask' },
+
+  { id:'c4_lily_ask', scene:'supermarket', chapter:'Chapter 4 — Back to It',
+    character:'lily', sprites:{ center:'lily' },
+    text:'"Actually — you\'re new and wonderful and I need to ask a favour. Sunnyside does a wellness fair next month. I\'m running the food stall, and I need an extra pair of hands for two hours. Any chance?"',
+    next:'c4_volunteer_choice' },
+
+  { id:'c4_volunteer_choice',
+    choices:[
+      { text:'"Genuinely, yes — I\'d love that. Count me in."',
+        next:'c4_volunteer_yes', delta:{ connection:14, vitality:4 } },
+      { text:'"I want to, but I\'m honestly a bit swamped — can I let you know?"',
+        next:'c4_volunteer_maybe', delta:{ balance:4 } },
+      { text:'"I\'m so sorry, I really can\'t commit to things right now."',
+        next:'c4_volunteer_no', delta:{ balance:6, connection:-4 } },
+    ]
+  },
+
+  { id:'c4_volunteer_yes', scene:'supermarket', chapter:'Chapter 4 — Back to It',
+    character:'lily', sprites:{ center:'lily' },
+    text:'"You are an actual angel. I\'ll put you down. It\'s really just chatting and handing out samples, nothing stressful. I promise it\'ll be a lovely day."',
+    next:'c4_thursday' },
+  { id:'c4_volunteer_maybe', scene:'supermarket', chapter:'Chapter 4 — Back to It',
+    character:'narrator', sprites:{},
+    text:'She smiled warmly and gave you her number. The option was still open. You felt a small tug of "I should have just said yes."',
+    next:'c4_thursday' },
+  { id:'c4_volunteer_no', scene:'supermarket', chapter:'Chapter 4 — Back to It',
+    character:'narrator', sprites:{},
+    text:'She was completely understanding, which somehow made it worse. You walked home with your shopping and the quiet conviction that you were maybe spreading yourself too thin... or too sparse.',
+    next:'c4_thursday' },
+
+  { id:'c4_thursday', scene:'office', chapter:'Chapter 4 — Back to It',
+    character:'marco', sprites:{ center:'marco' },
+    text:'"The pitch was brilliant. They loved it. You\'/We should celebrate." He puts a small cupcake on your desk. It has a tiny icing sun on it. "Lily made them. I asked her to."',
+    next:'c4_thursday_2' },
+  { id:'c4_thursday_2', scene:'office', chapter:'Chapter 4 — Back to It',
+    character:'narrator', sprites:{},
+    text:'You ate the cupcake. It was very good. For a moment, sitting in a patch of afternoon sun, the whole week felt entirely worthwhile.',
+    next:'c5_friday' },
+
+  /* ═══ CHAPTER 5: FRIDAY EVENING ═══ */
+  { id:'c5_friday', scene:'apartment', chapter:'Chapter 5 — Friday Evening',
+    character:'narrator', sprites:{},
+    text:'Friday. 6pm. The week is officially behind you. You\'re standing in your flat — which is starting to actually feel like your flat — wondering how to close it out.',
+    next:'c5_wind_down_choice' },
+
+  { id:'c5_wind_down_choice',
+    choices:[
+      { text:'Evening walk through the park. Phone in pocket, no destination.',
+        next:'c5_walk', delta:{ vitality:12, balance:10 } },
+      { text:'Movie marathon on the sofa with snacks. Full decompression mode.',
+        next:'c5_movie', delta:{ vitality:4, balance:8 } },
+      { text:'Get ahead on next week — clear the inbox while motivation is high.',
+        next:'c5_emails', delta:{ balance:10, vitality:-8, connection:-5 } },
+    ]
+  },
+
+  { id:'c5_walk', scene:'park', chapter:'Chapter 5 — Friday Evening',
+    character:'narrator', sprites:{},
+    text:'The park at dusk had a different personality — golden and slow, people walking dogs, a couple on a bench sharing chips. You felt something loosen in your chest.',
+    next:'c5_reflection' },
+
+  { id:'c5_movie', scene:'couch', chapter:'Chapter 5 — Friday Evening',
+    character:'narrator', sprites:{},
+    text:'You watched two films, ate an entire bowl of popcorn, and sent approximately zero emails. An excellent use of a Friday.',
+    next:'c5_reflection' },
+
+  { id:'c5_emails', scene:'apartment', chapter:'Chapter 5 — Friday Evening',
+    character:'narrator', sprites:{},
+    text:'You cleared your inbox by 9pm and felt productive for about ten minutes before realising you\'d spent your Friday night at your desk again.',
+    next:'c5_reflection' },
+
+  { id:'c5_reflection', scene:'apartment', chapter:'Chapter 5 — Friday Evening',
+    character:'narrator', sprites:{},
+    text:'Later, you made tea and sat on the floor by the window — the same spot you\'d sat when you first arrived, surrounded by boxes. A week in Sunnyside. Quite a lot had happened, quietly.',
+    next:'c5_end' },
+
+  { id:'c5_end', scene:'apartment', chapter:'Chapter 5 — Friday Evening',
+    character:'narrator', sprites:{},
+    text:'You thought about Sam, and Marco, and Lily, and the park in the morning, and the pasta dinner, and the pitch, and the lemon squares, and the basil on the windowsill. You took a slow breath. This could work.',
+    next:null, type:'end' },
+];
+
+/* ═══════════════════════════════════════════════════════════
+   ENGINE
+═══════════════════════════════════════════════════════════ */
+
+const SETTINGS = { textSpeed:5, music:7, autoAdvance:false, skipSeen:true };
+
+const STATE = {
+  currentId: 'c1_1',
+  screenStack: ['screen-title'],
+  seenNodes: new Set(),
+  log: [],
+  saves: [null, null, null],
+  typing: false,
+  autoTimer: null,
+  paused: false,
+  saveMode: 'save',
+  vars: { vitality:50, connection:50, balance:50 },
+};
+
+const scriptMap = {};
+SCRIPT.forEach(n => scriptMap[n.id] = n);
+
+/* ─── SCREEN NAV ─── */
+function showScreen(id, mode) {
+  const cur = STATE.screenStack[STATE.screenStack.length - 1];
+  if (id === 'screen-save') {
+    STATE.saveMode = mode || 'save';
+    document.getElementById('save-screen-title').textContent = mode === 'load' ? 'Load Story' : 'Save Story';
+    renderSaveSlots();
+  }
+  if (id === 'screen-gallery') renderGallery();
+  const fade = document.getElementById('fade');
+  fade.classList.add('on');
+  setTimeout(() => {
+    document.getElementById(cur)?.classList.remove('active');
+    document.getElementById(id).classList.add('active');
+    STATE.screenStack.push(id);
+    fade.classList.remove('on');
+  }, 300);
+}
+
+function goBack() {
+  const fade = document.getElementById('fade');
+  fade.classList.add('on');
+  setTimeout(() => {
+    const cur = STATE.screenStack.pop();
+    document.getElementById(cur)?.classList.remove('active');
+    const prev = STATE.screenStack[STATE.screenStack.length - 1];
+    document.getElementById(prev)?.classList.add('active');
+    fade.classList.remove('on');
+  }, 300);
+}
+
+function returnToTitle() {
+  const fade = document.getElementById('fade');
+  fade.classList.add('on');
+  setTimeout(() => {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    STATE.screenStack = ['screen-title'];
+    document.getElementById('screen-title').classList.add('active');
+    document.getElementById('pause-overlay').classList.remove('visible');
+    STATE.paused = false;
+    clearAuto();
+    fade.classList.remove('on');
+  }, 400);
+}
+
+/* ─── HIDDEN VARIABLES ─── */
+function applyDelta(delta) {
+  if (!delta) return;
+  const FLOOR = 0, CEIL = 100;
+  if (delta.vitality)    STATE.vars.vitality    = Math.min(CEIL, Math.max(FLOOR, STATE.vars.vitality    + delta.vitality));
+  if (delta.connection)  STATE.vars.connection  = Math.min(CEIL, Math.max(FLOOR, STATE.vars.connection  + delta.connection));
+  if (delta.balance)     STATE.vars.balance     = Math.min(CEIL, Math.max(FLOOR, STATE.vars.balance     + delta.balance));
+}
+
+/* ─── GAME LOGIC ─── */
+function startGame() {
+  STATE.currentId = 'c1_1';
+  STATE.log = [];
+  STATE.seenNodes = new Set();
+  STATE.vars = { vitality:50, connection:50, balance:50 };
+  document.getElementById('log-entries').innerHTML = '';
+  showScreen('screen-game');
+  setTimeout(() => displayNode('c1_1'), 650);
+}
+
+function displayNode(id) {
+  const node = scriptMap[id];
+  if (!node) return;
+  STATE.currentId = id;
+  STATE.seenNodes.add(id);
+
+  // Apply passive delta from node itself
+  if (node.delta) applyDelta(node.delta);
+
+  // End node
+  if (node.type === 'end') {
+    setTimeout(() => showEnding(), 600);
+    return;
+  }
+
+  // Choice node
+  if (node.choices) { showChoices(node.choices); return; }
+
+  hideChoices();
+  if (node.scene && SCENES[node.scene]) applyScene(SCENES[node.scene]);
+  if (node.chapter) document.getElementById('hud-chapter').textContent = node.chapter;
+  if (node.sprites !== undefined) updateSprites(node.sprites);
+
+  const char = CHARACTERS[node.character] || CHARACTERS.narrator;
+  const nameEl = document.getElementById('speaker-name');
+  const textEl = document.getElementById('dialogue-text');
+  nameEl.textContent = char.name;
+  nameEl.style.color = char.color;
+  textEl.innerHTML = '';
+
+  STATE.log.push({ name: char.name, text: node.text });
+  typeText(textEl, node.text, () => {
+    STATE.typing = false;
+    if (SETTINGS.autoAdvance) scheduleAuto();
+  });
+}
+
+function typeText(el, text, onDone) {
+  STATE.typing = true;
+  clearAuto();
+  el.innerHTML = '';
+  const ms = Math.max(8, 75 - SETTINGS.textSpeed * 6);
+  let i = 0;
+  const cursor = document.createElement('span');
+  cursor.className = 'tw-cursor';
+  function tick() {
+    if (i < text.length) {
+      if (el.contains(cursor)) el.removeChild(cursor);
+      el.appendChild(document.createTextNode(text[i]));
+      el.appendChild(cursor);
+      i++;
+      setTimeout(tick, ms);
+    } else {
+      if (el.contains(cursor)) el.removeChild(cursor);
+      if (onDone) onDone();
+    }
+  }
+  tick();
+}
+
+function finishTyping() {
+  const node = scriptMap[STATE.currentId];
+  if (!node || node.choices) return;
+  document.getElementById('dialogue-text').innerHTML = node.text;
+  STATE.typing = false;
+  if (SETTINGS.autoAdvance) scheduleAuto();
+}
+
+function handleClick() {
+  if (STATE.paused) return;
+  if (document.getElementById('log-overlay').classList.contains('visible')) return;
+  if (STATE.typing) { finishTyping(); return; }
+  clearAuto();
+  advance();
+}
+
+function advance() {
+  const node = scriptMap[STATE.currentId];
+  if (!node || node.choices || node.type === 'end') return;
+  if (node.next) displayNode(node.next);
+  else showEnding();
+}
+
+function showChoices(choices) {
+  const overlay = document.getElementById('choices-overlay');
+  const container = document.getElementById('choices-container');
+  container.innerHTML = '';
+  choices.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'choice-btn';
+    btn.textContent = c.text;
+    btn.onclick = () => {
+      applyDelta(c.delta);
+      hideChoices();
+      displayNode(c.next);
+    };
+    container.appendChild(btn);
+  });
+  overlay.classList.add('visible');
+}
+
+function hideChoices() {
+  document.getElementById('choices-overlay').classList.remove('visible');
+}
+
+/* ─── ENDING ─── */
+function getEnding() {
+  const { vitality, connection, balance } = STATE.vars;
+  const avg = (vitality + connection + balance) / 3;
+  if (avg >= 70) return 'flourishing';
+  if (vitality >= 68 && connection < 48) return 'healthy_lonely';
+  if (connection >= 68 && vitality < 42) return 'loved_worn';
+  if (balance >= 68 && vitality < 42 && connection < 48) return 'overworked';
+  if (avg <= 38) return 'rocky';
+  return 'finding_footing';
+}
+
+const ENDINGS = {
+  flourishing: {
+    emoji:'🌻', titleColor:'#e8924a',
+    title:'A Flourishing Start',
+    subtitle:'You found the balance that most people spend years looking for.',
+    flavor:'You took care of your body, built real connections, and kept your life in some kind of reasonable order. Sunnyside suited you — or maybe you suited Sunnyside. Either way, the basil on the windowsill was thriving, Sam had three more run routes to show you, and Monday morning didn\'t fill you with dread. That\'s not nothing. That\'s actually everything.',
+  },
+  healthy_lonely: {
+    emoji:'🏃', titleColor:'#5ba878',
+    title:'Fit, but a Little Lonely',
+    subtitle:'You\'ve been good to your body — maybe it\'s time to be good to your social life too.',
+    flavor:'You ran the park at dawn, ate well, and slept properly. All genuinely good things. But somewhere along the way, the invitations piled up unanswered, and the conversations stayed surface-level. Sunnyside has people in it who\'d very much like to know you. It might be worth letting them.',
+  },
+  loved_worn: {
+    emoji:'🤝', titleColor:'#e87a8a',
+    title:'Wonderfully Connected',
+    subtitle:'You\'ve got people — now make sure you\'ve got yourself too.',
+    flavor:'You said yes to almost everything. The dinners, the favours, the plans. And people adored you for it. But you\'ve been running on coffee and goodwill, and at some point the tank runs dry. The people who like you will still like you if you go to bed at a sensible hour occasionally.',
+  },
+  overworked: {
+    emoji:'💼', titleColor:'#5b8ec4',
+    title:'Impressively Productive',
+    subtitle:'The work is good. So is the rest of your life, if you\'d let yourself live it.',
+    flavor:'The pitch was brilliant. Your inbox was spotless. Your to-do list feared you. You\'d done everything right at the office and left everything else slightly on the back burner. Marco likes you. Lily thinks you\'re interesting. Sam is genuinely rooting for you. The work will still be there — some of the rest of it won\'t wait forever.',
+  },
+  rocky: {
+    emoji:'🌱', titleColor:'#8a6a55',
+    title:'A Rough First Week',
+    subtitle:'Starting over is hard. That doesn\'t mean you did it wrong.',
+    flavor:'It wasn\'t a disaster — it was a beginning. You skipped a few breakfasts, missed a few chances, worked too late on a Friday. That\'s honestly fine. Sunnyside is patient. Sam will knock again. The park will be there in the morning. Next week is a completely blank page.',
+  },
+  finding_footing: {
+    emoji:'🌤️', titleColor:'#c4723a',
+    title:'Finding Your Footing',
+    subtitle:'You\'re figuring it out — which is exactly what the first week is for.',
+    flavor:'Some things went well. Some things went a bit sideways. You made some good calls and a few you\'d do differently. But you ended the week knowing people\'s names, knowing where to get a good soup, and knowing that the park at 8am is genuinely worth the alarm. That\'s a foundation. Build on it.',
+  },
+};
+
+function showEnding() {
+  const key = getEnding();
+  const ending = ENDINGS[key];
+  const { vitality, connection, balance } = STATE.vars;
+
+  document.getElementById('ending-emoji').textContent = ending.emoji;
+  document.getElementById('ending-title').textContent = ending.title;
+  document.getElementById('ending-title').style.color = ending.titleColor;
+  document.getElementById('ending-subtitle').textContent = ending.subtitle;
+  document.getElementById('ending-flavor').textContent = ending.flavor;
+
+  // Set score text
+  document.getElementById('score-vitality').textContent = vitality + ' / 100';
+  document.getElementById('score-connection').textContent = connection + ' / 100';
+  document.getElementById('score-balance').textContent = balance + ' / 100';
+
+  showScreen('screen-ending');
+
+  // Animate bars after reveal
+  setTimeout(() => {
+    document.getElementById('bar-vitality').style.width = vitality + '%';
+    document.getElementById('bar-connection').style.width = connection + '%';
+    document.getElementById('bar-balance').style.width = balance + '%';
+  }, 600);
+}
+
+/* ─── SCENE & SPRITES ─── */
+function applyScene(scene) {
+  const bg = document.getElementById('scene-bg');
+  const emoji = document.getElementById('scene-emoji');
+  bg.style.background = `linear-gradient(160deg, ${scene.bg} 0%, ${scene.bgTo} 100%)`;
+  emoji.textContent = scene.emoji || '';
+}
+
+function updateSprites(sprites) {
+  ['left','center','right'].forEach(pos => {
+    const el  = document.getElementById(`sp-${pos}`);
+    const fig = document.getElementById(`sp-${pos}-fig`);
+    if (sprites && sprites[pos]) {
+      const char = CHARACTERS[sprites[pos]];
+      fig.textContent = char?.sprite || '🙂';
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+    } else {
+      el.style.opacity = '0';
+      el.style.transform = pos === 'left' ? 'translateX(-24px)' : pos === 'right' ? 'translateX(24px)' : '';
+    }
+  });
+}
+
+/* ─── AUTO ─── */
+function scheduleAuto() {
+  clearAuto();
+  STATE.autoTimer = setTimeout(advance, 2800);
+}
+function clearAuto() {
+  if (STATE.autoTimer) { clearTimeout(STATE.autoTimer); STATE.autoTimer = null; }
+}
+function toggleAuto() {
+  SETTINGS.autoAdvance = !SETTINGS.autoAdvance;
+  document.getElementById('auto-badge').classList.toggle('visible', SETTINGS.autoAdvance);
+  showNotif(SETTINGS.autoAdvance ? 'Auto-advance On' : 'Auto-advance Off');
+  if (SETTINGS.autoAdvance && !STATE.typing) scheduleAuto();
+  else clearAuto();
+}
+
+/* ─── LOG ─── */
+function toggleLog() {
+  const log = document.getElementById('log-overlay');
+  if (log.classList.contains('visible')) { log.classList.remove('visible'); return; }
+  const container = document.getElementById('log-entries');
+  container.innerHTML = '';
+  STATE.log.forEach(e => {
+    const d = document.createElement('div');
+    d.className = 'log-entry';
+    d.innerHTML = (e.name ? `<div class="log-name">${e.name}</div>` : '') + `<div class="log-text">${e.text}</div>`;
+    container.appendChild(d);
+  });
+  container.scrollTop = container.scrollHeight;
+  log.classList.add('visible');
+}
+
+/* ─── PAUSE ─── */
+function togglePause() {
+  STATE.paused = !STATE.paused;
+  document.getElementById('pause-overlay').classList.toggle('visible', STATE.paused);
+  if (STATE.paused) clearAuto();
+}
+
+/* ─── SAVE / LOAD ─── */
+function renderSaveSlots() {
+  const list = document.getElementById('save-slots-list');
+  list.innerHTML = '';
+  for (let i = 0; i < 3; i++) {
+    const s = STATE.saves[i];
+    const node = s ? scriptMap[s.nodeId] : null;
+    const chap = s?.chapter || (node?.chapter) || '—';
+    list.innerHTML += `
+      <div class="save-slot">
+        <div class="save-num">${i+1}</div>
+        <div class="save-info">
+          ${s ? `<div class="save-name">${chap}</div><div class="save-time">${s.date}</div>`
+               : `<div class="save-name" style="color:var(--text3);font-style:italic">Empty slot</div>`}
+        </div>
+        <button class="save-act" onclick="handleSlot(${i})">${STATE.saveMode==='save'?'Save':s?'Load':'—'}</button>
+      </div>`;
+  }
+}
+
+function handleSlot(i) {
+  if (STATE.saveMode === 'save') {
+    const node = scriptMap[STATE.currentId];
+    STATE.saves[i] = {
+      nodeId: STATE.currentId,
+      chapter: node?.chapter || '',
+      date: new Date().toLocaleString(),
+      log: [...STATE.log],
+      seenNodes: [...STATE.seenNodes],
+      vars: { ...STATE.vars },
+    };
+    renderSaveSlots();
+    showNotif(`Saved to slot ${i+1} 🌻`);
+  } else {
+    const s = STATE.saves[i];
+    if (!s) return;
+    STATE.log = s.log;
+    STATE.seenNodes = new Set(s.seenNodes);
+    STATE.vars = { ...s.vars };
+    goBack();
+    setTimeout(() => displayNode(s.nodeId), 500);
+  }
+}
+
+function showSaveFromGame() {
+  if (STATE.paused) { document.getElementById('pause-overlay').classList.remove('visible'); STATE.paused = false; }
+  STATE.saveMode = 'save';
+  document.getElementById('save-screen-title').textContent = 'Save Story';
+  renderSaveSlots();
+  document.getElementById('screen-save').classList.add('active');
+  STATE.screenStack.push('screen-save');
+}
+
+/* ─── GALLERY ─── */
+function renderGallery() {
+  const grid = document.getElementById('gallery-grid');
+  grid.innerHTML = '';
+  Object.entries(SCENES).forEach(([key, sc]) => {
+    const unlocked = [...STATE.seenNodes].some(id => scriptMap[id]?.scene === key);
+    grid.innerHTML += `
+      <div class="gallery-card ${unlocked?'unlocked':'locked'}">
+        <div class="g-emoji">${unlocked ? sc.emoji : '🔒'}</div>
+        <div class="g-label">${unlocked ? sc.label : '???'}</div>
+      </div>`;
+  });
+}
+
+/* ─── SETTINGS TOGGLES ─── */
+function toggleSetting(key) {
+  const map = { auto:['autoAdvance','t-auto','lbl-auto'], skip:['skipSeen','t-skip','lbl-skip'] };
+  const [prop, tid, lid] = map[key];
+  SETTINGS[prop] = !SETTINGS[prop];
+  document.getElementById(tid).classList.toggle('on', SETTINGS[prop]);
+  document.getElementById(lid).textContent = SETTINGS[prop] ? 'On' : 'Off';
+}
+
+/* ─── ABOUT ─── */
+function showAbout() {
+  alert('Sunnyside — A Fresh Start\n\nVersion 1.0  |  A lifestyle visual novel\n\nYour choices quietly shape three hidden stats:\n💚 Vitality · 🧡 Connection · 💙 Balance\n\nThere are no right or wrong answers.\nOnly the life you chose.\n\n— Edit SCRIPT in the source to expand the story.');
+}
+
+/* ─── NOTIFICATION ─── */
+function showNotif(msg) {
+  const el = document.getElementById('notif');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+/* ─── KEYBOARD ─── */
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('screen-game').classList.contains('active')) return;
+  if (e.code === 'Space' || e.code === 'Enter') { e.preventDefault(); handleClick(); }
+  if (e.code === 'Escape') togglePause();
+  if (e.code === 'KeyL') toggleLog();
+  if (e.code === 'KeyA') toggleAuto();
+});
+
+/* ─── INIT ─── */
+applyScene(SCENES.apartment);
+</script>
+</body>
+</html>
